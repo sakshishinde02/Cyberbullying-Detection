@@ -1,0 +1,8 @@
+scikit-learn
+numpy
+nltk
+spacy
+flask
+socket
+
+

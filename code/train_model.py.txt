@@ -1,0 +1,28 @@
+import pandas as pd
+import pickle
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.svm import LinearSVC
+from sklearn.model_selection import train_test_split
+
+# ✅ Load dataset
+df = pd.read_excel("../dataset/final_dataset_hinglish.xlsx")  # Adjust the path if needed
+X = df["text"]
+y = df["label"]  # 1 = Offensive, 0 = Safe
+
+# ✅ Train TF-IDF Vectorizer
+vectorizer = TfidfVectorizer(stop_words="english")
+X_vectorized = vectorizer.fit_transform(X)
+
+# ✅ Train Model
+X_train, X_test, y_train, y_test = train_test_split(X_vectorized, y, test_size=0.2, random_state=42)
+classifier = LinearSVC()
+classifier.fit(X_train, y_train)
+
+# ✅ Save Model and Vectorizer Correctly
+with open("../code/LinearSVC.pkl", "wb") as f:  # Save inside 'code' folder
+    pickle.dump(classifier, f)
+
+with open("../code/tfidf_vectorizer.pkl", "wb") as f:
+    pickle.dump(vectorizer, f)  # ✅ Save the full TF-IDF model
+
+print("✅ Model trained and saved correctly!")
